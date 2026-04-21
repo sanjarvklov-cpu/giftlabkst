@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Собери свой набор — GiftBox Kostanay</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EC;
+  --warm: #F5E6CE;
+  --sand: #E8D5B0;
+  --brown: #8B5E3C;
+  --green: #2A6049;
+  --green-light: #E8F3EE;
+  --green-mid: #4A8C6F;
+  --gold: #C9882A;
+  --gold-light: #FDF0DC;
+  --text: #2C1F0E;
+  --text-muted: #7A6550;
+  --white: #FFFDF9;
+  --border: rgba(139,94,60,0.12);
+  --shadow: rgba(44,31,14,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 140px;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--white);
+  padding: 20px 20px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--green);
+  letter-spacing: -0.3px;
+}
+.header-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+.header-dot {
+  display: inline-block;
+  width: 5px; height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+/* ── SECTION TITLES ── */
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 20px 20px 10px;
+}
+
+/* ── BOX SIZE SELECTOR ── */
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 0 16px 4px;
+}
+.box-option {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 8px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.box-option.active {
+  border-color: var(--green);
+  background: var(--green-light);
+}
+.box-option.active::after {
+  content: '✓';
+  position: absolute;
+  top: 6px; right: 8px;
+  font-size: 11px;
+  color: var(--green);
+  font-weight: 700;
+}
+.box-icon {
+  font-size: 28px;
+  margin-bottom: 6px;
+  display: block;
+}
+.box-size-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+}
+.box-size-gram {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 2px;
+}
+.box-size-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  display: block;
+  margin-top: 4px;
+}
+
+/* ── CAPACITY BAR ── */
+.capacity-wrap {
+  padding: 8px 16px 0;
+}
+.capacity-bar {
+  height: 6px;
+  background: var(--warm);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.capacity-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green);
+  transition: width 0.3s ease, background 0.3s;
+}
+.capacity-fill.warn { background: #C9882A; }
+.capacity-fill.over { background: #C0392B; }
+.capacity-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ── INGREDIENT CATEGORIES ── */
+.cat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 16px 20px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cat-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--sand);
+  opacity: 0.6;
+}
+
+/* ── INGREDIENT CARDS ── */
+.ing-list {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ing-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  gap: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ing-card.has-value {
+  border-color: var(--green-mid);
+  box-shadow: 0 2px 8px rgba(42,96,73,0.08);
+}
+.ing-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ing-info { flex: 1; min-width: 0; }
+.ing-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ing-price {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+.ing-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.ctrl-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  color: var(--text);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-weight: 400;
+  transition: all 0.15s;
+  user-select: none;
+}
+.ctrl-btn:active { transform: scale(0.9); background: var(--warm); }
+.ctrl-btn.plus { background: var(--green); border-color: var(--green); color: white; font-weight: 700; }
+.ctrl-btn.plus:active { background: var(--green-mid); }
+.ctrl-grams {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 34px;
+  text-align: center;
+}
+
+/* ── BOTTOM PANEL ── */
+.bottom-panel {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  padding: 14px 16px 20px;
+  z-index: 200;
+  box-shadow: 0 -8px 24px rgba(44,31,14,0.08);
+}
+.bottom-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.bottom-left { flex: 1; }
+.bottom-items {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  min-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bottom-weight {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.bottom-price {
+  text-align: right;
+}
+.bottom-price-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.bottom-price-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--text);
+  line-height: 1;
+}
+.bottom-price-val span {
+  font-size: 14px;
+}
+.order-btn {
+  width: 100%;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.2px;
+}
+.order-btn:active { transform: scale(0.98); background: var(--green-mid); }
+.order-btn:disabled { background: var(--sand); color: var(--text-muted); cursor: default; }
+.order-btn svg { flex-shrink: 0; }
+
+/* ── EMPTY STATE ── */
+.empty-tip {
+  text-align: center;
+  padding: 28px 24px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.empty-tip strong { color: var(--green); display: block; font-size: 15px; margin-bottom: 4px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--green);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ing-card { animation: fadeIn 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">🎁 GiftBox Kostanay</div>
+  <div class="header-sub">Собери свой набор<span class="header-dot"></span>Доставка по Костанаю</div>
+</div>
+
+<div class="section-label">1. Выбери размер коробки</div>
+
+<div class="box-grid">
+  <div class="box-option active" onclick="selectBox(0)" id="box-0">
+    <span class="box-icon">🤏</span>
+    <span class="box-size-name">Маленькая</span>
+    <span class="box-size-gram">до 200 г</span>
+    <span class="box-size-price">+ 500 тг</span>
+  </div>
+  <div class="box-option" onclick="selectBox(1)" id="box-1">
+    <span class="box-icon">📦</span>
+    <span class="box-size-name">Средняя</span>
+    <span class="box-size-gram">до 350 г</span>
+    <span class="box-size-price">+ 700 тг</span>
+  </div>
+  <div class="box-option" onclick="selectBox(2)" id="box-2">
+    <span class="box-icon">🎀</span>
+    <span class="box-size-name">Большая</span>
+    <span class="box-size-gram">до 500 г</span>
+    <span class="box-size-price">+ 900 тг</span>
+  </div>
+</div>
+
+<div class="capacity-wrap">
+  <div class="capacity-bar">
+    <div class="capacity-fill" id="cap-fill" style="width:0%"></div>
+  </div>
+  <div class="capacity-text">
+    <span id="cap-label">Коробка пустая — добавь ингредиенты</span>
+    <span id="cap-pct">0 / 200 г</span>
+  </div>
+</div>
+
+<div class="section-label" style="padding-top:18px">2. Добавь начинку</div>
+
+<div id="ingredients-container"></div>
+
+<div class="bottom-panel">
+  <div class="bottom-summary">
+    <div class="bottom-left">
+      <div class="bottom-items" id="b-items">Ничего не выбрано</div>
+      <div class="bottom-weight" id="b-weight">Выбери ингредиенты выше</div>
+    </div>
+    <div class="bottom-price">
+      <div class="bottom-price-label">Итого</div>
+      <div class="bottom-price-val" id="b-price">—</div>
+    </div>
+  </div>
+  <button class="order-btn" id="order-btn" disabled onclick="sendOrder()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="currentColor"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.556 4.122 1.527 5.855L.057 23.882l6.174-1.619A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.012-1.373l-.359-.214-3.724.977.994-3.62-.234-.373A9.818 9.818 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z" fill="currentColor"/>
+    </svg>
+    Заказать в WhatsApp
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP = '7712445164';
+
+const boxes = [
+  { name: 'Маленькая', maxG: 200, base: 500 },
+  { name: 'Средняя',   maxG: 350, base: 700 },
+  { name: 'Большая',   maxG: 500, base: 900 },
+];
+
+const categories = [
+  {
+    label: '🍓 Сухофрукты и цукаты',
+    items: [
+      { name: 'Клубника сушёная',  price: 950,  dot: '#D4537E', emoji: '🍓' },
+      { name: 'Курага',            price: 500,  dot: '#EF9F27', emoji: '🟠' },
+      { name: 'Дыня сушёная',     price: 650,  dot: '#FAC775', emoji: '🍈' },
+      { name: 'Папайя красная',   price: 650,  dot: '#D85A30', emoji: '🧡' },
+      { name: 'Киви сушёный',     price: 550,  dot: '#639922', emoji: '🥝' },
+      { name: 'Цукаты ассорти',   price: 700,  dot: '#7F77DD', emoji: '🌈' },
+      { name: 'Имбирь в сахаре',  price: 700,  dot: '#BA7517', emoji: '🫚' },
+      { name: 'Набад (леденцы)',   price: 400,  dot: '#85B7EB', emoji: '💎' },
+    ]
+  },
+  {
+    label: '🌰 Орехи',
+    items: [
+      { name: 'Макадамия',  price: 900, dot: '#888780', emoji: '🌰' },
+      { name: 'Миндаль',    price: 400, dot: '#D3D1C7', emoji: '🤍' },
+    ]
+  },
+  {
+    label: '🍬 Сладости',
+    items: [
+      { name: 'Конфеты-драже', price: 1000, dot: '#534AB7', emoji: '🍬' },
+    ]
+  }
+];
+
+const allItems = categories.flatMap(c => c.items);
+let selectedBox = 0;
+let grams = {};
+allItems.forEach(i => grams[i.name] = 0);
+
+function selectBox(idx) {
+  selectedBox = idx;
+  document.querySelectorAll('.box-option').forEach((el, i) => el.classList.toggle('active', i === idx));
+  updateUI();
+}
+
+function change(name, delta) {
+  const maxG = boxes[selectedBox].maxG;
+  const totalCurrent = totalGrams();
+  if (delta > 0 && totalCurrent + delta > maxG) {
+    showToast('Коробка заполнена! Выбери коробку побольше 📦');
+    return;
+  }
+  grams[name] = Math.max(0, grams[name] + delta);
+  document.getElementById('g-' + name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_')).textContent = grams[name] + ' г';
+  const card = document.getElementById('card-' + name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_'));
+  card.classList.toggle('has-value', grams[name] > 0);
+  updateUI();
+}
+
+function totalGrams() {
+  return allItems.reduce((s, i) => s + grams[i.name], 0);
+}
+
+function totalIngCost() {
+  return allItems.reduce((s, i) => s + (grams[i.name] / 100 * i.price), 0);
+}
+
+function updateUI() {
+  const maxG = boxes[selectedBox].maxG;
+  const total = totalGrams();
+  const pct = Math.min(100, Math.round(total / maxG * 100));
+  const fill = document.getElementById('cap-fill');
+  fill.style.width = pct + '%';
+  fill.className = 'capacity-fill' + (pct > 95 ? ' over' : pct > 75 ? ' warn' : '');
+  document.getElementById('cap-pct').textContent = total + ' / ' + maxG + ' г';
+
+  const capLabel = document.getElementById('cap-label');
+  if (total === 0) capLabel.textContent = 'Коробка пустая — добавь ингредиенты';
+  else if (pct < 40) capLabel.textContent = 'Отлично! Можно добавить ещё';
+  else if (pct < 75) capLabel.textContent = 'Хороший набор 🎁';
+  else if (pct < 95) capLabel.textContent = 'Почти полная! Осталось немного';
+  else capLabel.textContent = 'Коробка заполнена!';
+
+  const ingCost = totalIngCost();
+  const boxBase = boxes[selectedBox].base;
+  const totalPrice = Math.round(ingCost) + boxBase;
+
+  const selectedItems = allItems.filter(i => grams[i.name] > 0);
+  const btn = document.getElementById('order-btn');
+
+  if (selectedItems.length === 0) {
+    document.getElementById('b-items').textContent = 'Ничего не выбрано';
+    document.getElementById('b-weight').textContent = 'Выбери ингредиенты выше';
+    document.getElementById('b-price').textContent = '—';
+    btn.disabled = true;
+  } else {
+    document.getElementById('b-items').textContent = selectedItems.map(i => i.name).join(', ');
+    document.getElementById('b-weight').textContent = total + ' г · коробка ' + boxes[selectedBox].name.toLowerCase();
+    document.getElementById('b-price').innerHTML = totalPrice.toLocaleString('ru-RU') + ' <span>тг</span>';
+    btn.disabled = false;
+  }
+}
+
+function sendOrder() {
+  const selectedItems = allItems.filter(i => grams[i.name] > 0);
+  if (!selectedItems.length) return;
+
+  const boxName = boxes[selectedBox].name;
+  const boxBase = boxes[selectedBox].base;
+  const ingCost = totalIngCost();
+  const totalPrice = Math.round(ingCost) + boxBase;
+  const total = totalGrams();
+
+  let msg = `Привет! Хочу заказать свой набор 🎁\n\n`;
+  msg += `📦 Коробка: ${boxName} (до ${boxes[selectedBox].maxG}г)\n\n`;
+  msg += `🍬 Состав:\n`;
+  selectedItems.forEach(i => {
+    msg += `  • ${i.name} — ${grams[i.name]} г\n`;
+  });
+  msg += `\n⚖️ Общий вес: ${total} г`;
+  msg += `\n💰 Сумма: ${totalPrice.toLocaleString('ru-RU')} тг`;
+
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function renderIngredients() {
+  const container = document.getElementById('ingredients-container');
+  let html = '';
+  categories.forEach(cat => {
+    html += `<div class="cat-label">${cat.label}</div><div class="ing-list">`;
+    cat.items.forEach((ing, idx) => {
+      const id = ing.name.replace(/[^a-zA-Zа-яА-Я0-9]/g, '_');
+      html += `
+<div class="ing-card" id="card-${id}" style="animation-delay:${idx * 0.04}s">
+  <div class="ing-dot" style="background:${ing.dot}"></div>
+  <div class="ing-info">
+    <div class="ing-name">${ing.emoji} ${ing.name}</div>
+    <div class="ing-price">${ing.price} тг / 100 г</div>
+  </div>
+  <div class="ing-controls">
+    <button class="ctrl-btn minus" onclick="change('${ing.name}', -25)">−</button>
+    <span class="ctrl-grams" id="g-${id}">0 г</span>
+    <button class="ctrl-btn plus" onclick="change('${ing.name}', 25)">+</button>
+  </div>
+</div>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+
+renderIngredients();
+updateUI();
+</script>
+</body>
+</html>
